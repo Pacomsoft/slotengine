@@ -119,8 +119,8 @@ Al terminar un incremento:
 La documentación no reemplaza la verificación del repositorio.
 
 ## Cierre técnico Sprint 0 — 2026-11-27
-SLOT-009 integrado en PR #16 (`f33aa63`); clonación local independiente, PostgreSQL aislado healthy, SDK 10.0.404, Node 24.14.0, npm ci, lint/build y backend Release 2/2 pruebas. API /health, /api/v1 y OpenAPI verificados; Next.js eligió 3007 por conflicto de puerto. La captura no identifica URL. npm audit y --omit=dev: 4 hallazgos moderados en cadena shadcn → ts-morph → @ts-morph/common → minimatch (GHSA-g3hv-75wg-m249); remediación pendiente antes de exposición pública. HTTPS y protección de ramas pendientes. No se verificó CI específico de PR #16 ni instalación en otra máquina.
-Próximo: revisar dependencias, refinar HU-001, identidad, tenancy, ADR hexagonal y hosting antes de implementar. Diagnóstico inicial distribuido en prácticas breves.
+SLOT-009 integrado en PR #16 (`f33aa63`); clonación local independiente, PostgreSQL aislado healthy, SDK 10.0.404, Node 24.14.0, npm ci, lint/build y backend Release 2/2 pruebas. API /health, /api/v1 y OpenAPI verificados; Next.js eligió 3007 por conflicto de puerto. La captura no identifica URL. npm audit y --omit=dev: 4 hallazgos moderados en cadena shadcn → ts-morph → @ts-morph/common → minimatch (GHSA-g3hv-75wg-m249); remediación pendiente en ese cierre histórico; resuelta en SLOT-013 el 2026-11-28. HTTPS y protección de ramas pendientes. No se verificó CI específico de PR #16 ni instalación en otra máquina.
+Próximo en ese cierre histórico: revisión de dependencias y diseño; completados en sesión del 2026-11-28, hosting pendiente. Diagnóstico inicial distribuido en prácticas breves.
 
 ## Cierre 2026-11-28
 - SLOT-013 integrado: PR #18, `a5c017b`; Frontend CI exitoso (run 46197044865). npm audit fix y npm audit fix --omit=dev reportaron 0; npm ci restauró dependencias de desarrollo y reportó 0; lint/build y smoke visual local exitosos. Solo package-lock.json cambió. No se verificó explotabilidad previa ni regresión integral.
