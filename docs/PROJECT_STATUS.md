@@ -1,9 +1,9 @@
 # SlotEngine — Project Status
 
-> Última actualización: 2026-11-27 (hora local America/Monterrey)
+> Última actualización: 2026-11-28 (hora local America/Monterrey)
 > Estado: Sprint 0 técnicamente completado
 > Fuente de verdad del código: repositorio GitHub `Pacomsoft/slotengine`
-> Fotografía confirmada tras integrar PR #14; verificar GitHub al retomar.
+> Fotografía confirmada tras integrar PR #18; verificar GitHub al retomar.
 
 ## 1. Resumen ejecutivo
 
@@ -23,12 +23,12 @@ Se completaron el frontend, la API inicial, PostgreSQL local, las convenciones d
 Repositorio: https://github.com/Pacomsoft/slotengine
 
 Último commit confirmado de `main` al cierre:
-`f33aa63` — Chore/slot 009 config onboarding (#16)
+`a5c017b` — fix(web): remediate vulnerable frontend dependencies (#18)
 
 Estado local reportado por el usuario:
 - Rama: `main`.
 - Sincronizada con `origin/main` mediante `git pull --ff-only`.
-- Working tree limpio tras integrar PR #14.
+- Working tree limpio antes del pull de PR #18; después se verificaron ramas y remoto, no se repitió status.
 
 Este estado local corresponde al cierre reportado; volver a verificar antes de la próxima tarea.
 
@@ -63,7 +63,7 @@ Validaciones conocidas:
 
 ## Refinamiento metodológico (2026-11-27)
 
-PR #13 (`bca50d1`) y #14 (`fb44bed`) integrados, confirmados mediante GitHub. Roadmap de aprendizaje y protocolo de evaluación disponibles en `docs/learning/`. Dirección hexagonal propuesta, pendiente ADR e implementación. No se modificó runtime en los ejercicios de esta sesión. Branch cleanup reportado: 12 ramas locales y 15 remotas eliminadas, main intacta. Verificación individual previa incompleta; no afirmar ausencia de commits únicos en todas las ramas. Perfil de competencias privado.
+PR #13 (`bca50d1`) y #14 (`fb44bed`) integrados, confirmados mediante GitHub. Roadmap de aprendizaje y protocolo de evaluación disponibles en `docs/learning/`. Dirección hexagonal propuesta en esa sesión; aprobada el 2026-11-28, implementación pendiente. No se modificó runtime en los ejercicios de esta sesión. Branch cleanup reportado: 12 ramas locales y 15 remotas eliminadas, main intacta. Verificación individual previa incompleta; no afirmar ausencia de commits únicos en todas las ramas. Perfil de competencias privado.
 
 ## 4. Pendientes del Sprint 0
 
@@ -73,12 +73,9 @@ SLOT-008 completado técnicamente; ambos pipelines operativos. Sprint 0: 12 de 1
 
 ## 5. Próximo incremento
 
-**Siguiente: refinamiento de Business Foundation y ADRs.**
+**Siguiente: SLOT-014 — Architecture Foundation.**
 
-Objetivo:
-- Documentar requisitos y arranque desde cero de web, API y PostgreSQL.
-- Incluir política de SDK, configuración local, validaciones y troubleshooting.
-- Verificar la guía con una ejecución reproducible y sin secretos versionados.
+Objetivo: introducir límites y dependencias de código mínimos de la arquitectura hexagonal; verificar build y pruebas existentes, sin crear estructuras especulativas. Continuar con SLOT-015 a SLOT-020 según ROADMAP.
 
 Pendientes técnicos conocidos:
 - La incidencia histórica de workloads no bloqueó build/test con SDK 10.0.404; reparación integral de workloads no verificada.
@@ -104,7 +101,7 @@ Al comenzar una nueva sesión:
 3. Verificar los últimos commits y PRs integrados en GitHub.
 4. Contrastar documentación y repositorio; informar discrepancias.
 5. Confirmar el estado local de Git antes de crear una rama de trabajo.
-6. Retomar SLOT-009 sin repetir tareas ya completadas.
+6. Retomar SLOT-014 sin repetir tareas ya completadas.
 
 Prioridad ante contradicciones:
 - Código integrado: GitHub y Git.
@@ -124,3 +121,8 @@ La documentación no reemplaza la verificación del repositorio.
 ## Cierre técnico Sprint 0 — 2026-11-27
 SLOT-009 integrado en PR #16 (`f33aa63`); clonación local independiente, PostgreSQL aislado healthy, SDK 10.0.404, Node 24.14.0, npm ci, lint/build y backend Release 2/2 pruebas. API /health, /api/v1 y OpenAPI verificados; Next.js eligió 3007 por conflicto de puerto. La captura no identifica URL. npm audit y --omit=dev: 4 hallazgos moderados en cadena shadcn → ts-morph → @ts-morph/common → minimatch (GHSA-g3hv-75wg-m249); remediación pendiente antes de exposición pública. HTTPS y protección de ramas pendientes. No se verificó CI específico de PR #16 ni instalación en otra máquina.
 Próximo: revisar dependencias, refinar HU-001, identidad, tenancy, ADR hexagonal y hosting antes de implementar. Diagnóstico inicial distribuido en prácticas breves.
+
+## Cierre 2026-11-28
+- SLOT-013 integrado: PR #18, `a5c017b`; Frontend CI exitoso (run 46197044865). npm audit fix y npm audit fix --omit=dev reportaron 0; npm ci restauró dependencias de desarrollo y reportó 0; lint/build y smoke visual local exitosos. Solo package-lock.json cambió. No se verificó explotabilidad previa ni regresión integral.
+- Sprint 0 permanece 12/12. HU-001 refinada, no implementada. Aprobados Slug + ID, onboarding progresivo, hexagonal progresiva, shared database/schema y Google OIDC inicial. ADR-001 y ADR-006 documentan decisiones; ADR-002 pendiente de patrón de sesión. No existe todavía EF Core, autenticación real ni aislamiento tenant.
+- Pendientes: ESLint 9.39.5 deprecated, HTTPS, protección de ramas, workloads, hosting, confirmación de rotación de posible credencial; contrato HU-001 (país, límites, ID, idempotencia), permisos y pruebas. No exponer públicamente sin controles.
