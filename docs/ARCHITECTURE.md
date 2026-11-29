@@ -1,6 +1,6 @@
 # SlotEngine — Architecture Overview
 
-> Estado: arquitectura objetivo preliminar v0.1 · Fecha: 2026-11-22
+> Estado: arquitectura objetivo v0.1 · Actualización: 2026-11-28 (decisiones aceptadas, implementación pendiente)
 
 ## 1. Principios
 - Empezar con **monolito modular**, no microservicios.
@@ -44,7 +44,7 @@ flowchart TD
 ```
 
 ## 4. Multi-tenancy
-**Modelo inicial propuesto:** base de datos compartida y esquema compartido, con `BusinessId` en entidades de negocio y verificación de permisos por membresía.
+**Modelo inicial aceptado ([ADR-001](adr/0001-multi-tenancy-strategy.md)):** base de datos compartida y esquema compartido, con `BusinessId` en entidades de negocio y verificación de permisos por membresía.
 
 - El tenant se resuelve a partir del negocio seleccionado/ruta **y se valida contra la sesión y membresías**.
 - No confiar en un `BusinessId` enviado por el frontend sin autorización.
@@ -129,9 +129,14 @@ CI mínima: formato/lint, compilación, pruebas y análisis de dependencias cuan
 - Revisiones de permisos, rate limits y controles antiabuso en endpoints públicos.
 - Backups y restauración probada antes de producción.
 
-## 12. ADR pendientes
-- ADR-001: modelo inicial de tenancy.
-- ADR-002: proveedor y patrón de autenticación.
+## 12. Registro de ADR
+- [ADR-001](adr/0001-multi-tenancy-strategy.md): tenancy aceptado, no implementado.
+- ADR-002: Google OIDC inicial aprobado; patrón de autenticación y sesiones pendiente.
 - ADR-003: hosting y persistencia por ambiente.
 - ADR-004: estrategia de reservas concurrentes.
 - ADR-005: licencia de distribución.
+
+- [ADR-006](adr/0006-hexagonal-architecture.md): arquitectura hexagonal progresiva aceptada, no implementada.
+
+## 13. Dirección hexagonal y entrega
+Domain contiene reglas; Application coordina casos de uso y define puertos necesarios; Infrastructure implementa adaptadores de salida; API/Presentation adapta entradas. Las dependencias del núcleo no apuntan a frameworks externos. El host compone adaptadores; no crear proyectos o interfaces sin necesidad. Entregar vertical slices con tareas habilitadoras. Google es el primer proveedor, no el único posible: identidad interna independiente, vinculación segura futura sin asociación automática por email. Microsoft, Apple y credenciales propias quedan fuera del incremento inicial. Identidades simuladas solo en pruebas, nunca bypass de producción.
