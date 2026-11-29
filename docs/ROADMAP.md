@@ -110,8 +110,8 @@ Una HU está terminada cuando:
 - Revisar requisitos de pagos reales y privacidad en México antes de activar producción.
 
 ## Cierre Sprint 0
-SLOT-009 integrado en PR #16 (`f33aa63`); clonación local independiente, PostgreSQL aislado healthy, SDK 10.0.404, Node 24.14.0, npm ci, lint/build y backend Release 2/2 pruebas. API /health, /api/v1 y OpenAPI verificados; Next.js eligió 3007 por conflicto de puerto. La captura no identifica URL. npm audit y --omit=dev: 4 hallazgos moderados en cadena shadcn → ts-morph → @ts-morph/common → minimatch (GHSA-g3hv-75wg-m249); remediación pendiente antes de exposición pública. HTTPS y protección de ramas pendientes. No se verificó CI específico de PR #16 ni instalación en otra máquina.
-Pendiente: diagnóstico distribuido y refinamiento de HU-001; priorizar revisión de dependencias antes de staging.
+SLOT-009 integrado en PR #16 (`f33aa63`); clonación local independiente, PostgreSQL aislado healthy, SDK 10.0.404, Node 24.14.0, npm ci, lint/build y backend Release 2/2 pruebas. API /health, /api/v1 y OpenAPI verificados; Next.js eligió 3007 por conflicto de puerto. La captura no identifica URL. npm audit y --omit=dev: 4 hallazgos moderados en cadena shadcn → ts-morph → @ts-morph/common → minimatch (GHSA-g3hv-75wg-m249); remediación pendiente en ese cierre histórico; resuelta en SLOT-013 el 2026-11-28. HTTPS y protección de ramas pendientes. No se verificó CI específico de PR #16 ni instalación en otra máquina.
+Nota histórica: revisión de dependencias y refinamiento inicial completados el 2026-11-28; diagnóstico distribuido continúa.
 
 ## Business Foundation — planificación aprobada 2026-11-28
 - [x] SLOT-013: remediar dependencias frontend, PR #18 (`a5c017b`), CI exitoso, 0 hallazgos npm locales tras corrección.
