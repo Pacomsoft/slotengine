@@ -1,6 +1,6 @@
 # SlotEngine — Roadmap y backlog inicial
 
-> Estado: Sprint 0 técnicamente completado · Actualización: 2026-11-27
+> Estado: Sprint 0 técnicamente completado · Actualización: 2026-11-28
 
 ## Objetivo de aprendizaje
 Construir, probar, versionar y desplegar una aplicación SaaS real, adquiriendo autonomía en frontend, backend, SQL, APIs, Git, pruebas, seguridad y CI/CD.
@@ -16,7 +16,7 @@ Construir, probar, versionar y desplegar una aplicación SaaS real, adquiriendo 
 | --- | --- | --- |
 | `v0.1.0-dev` | Fundación técnica | App y API levantan localmente; DB; repositorio; primer CI |
 | `v0.1.x` | Registro de empresas | Usuario autenticado crea un negocio; obtiene rol Owner; aislamiento verificado |
-| `v0.2` | Identidad y membresías | Google OIDC, roles por empresa, invitaciones y selección de negocio |
+| `v0.2` | Identidad y membresías | Ampliar identidad y roles por empresa, invitaciones y selección de negocio (autenticación inicial es prerrequisito de v0.1.x) |
 | `v0.3` | Personalización y servicios | Branding, catálogo, horarios y página pública básica |
 | `v0.4` | Reservas | Citas, cliente, disponibilidad, estados y prevención de duplicaciones |
 | `v0.5` | Cobros y rentabilidad | Cobros manuales, costos, contribución y sandbox de pagos |
@@ -48,7 +48,7 @@ Las etiquetas de versión pueden cambiar después de definir un esquema formal d
 - SLOT-008 completado: PR #11 (`8fade66`) y PR #12 (`b423b52`); Backend CI con SDK 10.0.404 y dos pruebas de integración exitosas en Release.
 - SLOT-009 integrado en PR #16 (`f33aa63`).
 - Pendientes técnicos: verificar integralmente los workloads (no bloquean el build actual), configurar HTTPS adecuadamente y planificar protección de ramas.
-- Próximo incremento: refinamiento de Business Foundation y ADRs.
+- Próximo incremento: SLOT-014 — Architecture Foundation.
 - PR #13 y #14 integrados; consultar `learning/ENGINEERING_LEARNING_ROADMAP.md` y `learning/ASSESSMENT_PROTOCOL.md`.
 - Tras SLOT-009: revisión/retrospectiva de Sprint 0 y diagnóstico de competencias; refinar ADR hexagonal y tenancy, dependencias de identidad y hosting antes de las primeras vertical slices.
 
@@ -61,11 +61,16 @@ Las etiquetas de versión pueden cambiar después de definir un esquema formal d
 
 **Criterios de aceptación:**
 1. Solo un usuario autenticado puede crear empresas.
-2. Se validan nombre, slug y zona horaria.
-3. Slug único; error legible ante duplicidad.
+2. Se validan nombre y zona horaria; país pendiente de decisión. Los datos inválidos se rechazan sin persistir y se conserva la captura.
+3. Se permiten nombres y slugs duplicados; el identificador público compuesto Slug + ID debe ser único.
 4. Se crea `BusinessId` y membresía `Owner` en la misma transacción.
 5. Se impide consultar o modificar datos de otra empresa.
 6. Se audita la operación sin registrar datos sensibles innecesarios.
+7. Al éxito, confirmar visualmente y mostrar el negocio en el listado propio; limpiar formulario. Un registro adicional no modifica negocios previos.
+8. Ante fallo de membresía, revertir solo la creación del nuevo negocio y su membresía; conservar cuenta y negocios previos, informar error y permitir reintento.
+9. Rechazar solicitudes sin autenticación también en API; no aceptar un Owner arbitrario del cliente. El negocio se crea sin publicación pública.
+
+Pendiente de refinamiento: formato/colisiones de ID, límites de campos, país, cambios de slug y reintentos idempotentes. Registro y confirmación de cuenta propios, socios, servicios, branding y publicación quedan fuera de HU-001.
 
 ### HU-002 — Seleccionar empresa
 **Como** usuario asociado a varias empresas, **quiero** seleccionar cuál administrar **para** trabajar en el contexto correcto.
@@ -107,3 +112,15 @@ Una HU está terminada cuando:
 ## Cierre Sprint 0
 SLOT-009 integrado en PR #16 (`f33aa63`); clonación local independiente, PostgreSQL aislado healthy, SDK 10.0.404, Node 24.14.0, npm ci, lint/build y backend Release 2/2 pruebas. API /health, /api/v1 y OpenAPI verificados; Next.js eligió 3007 por conflicto de puerto. La captura no identifica URL. npm audit y --omit=dev: 4 hallazgos moderados en cadena shadcn → ts-morph → @ts-morph/common → minimatch (GHSA-g3hv-75wg-m249); remediación pendiente antes de exposición pública. HTTPS y protección de ramas pendientes. No se verificó CI específico de PR #16 ni instalación en otra máquina.
 Pendiente: diagnóstico distribuido y refinamiento de HU-001; priorizar revisión de dependencias antes de staging.
+
+## Business Foundation — planificación aprobada 2026-11-28
+- [x] SLOT-013: remediar dependencias frontend, PR #18 (`a5c017b`), CI exitoso, 0 hallazgos npm locales tras corrección.
+- [ ] SLOT-014: Architecture Foundation — estructura mínima y dependencias comprobadas, ADRs aceptados.
+- [ ] SLOT-015: Persistence Foundation — EF Core, PostgreSQL y migraciones verificadas.
+- [ ] SLOT-016: Identity Foundation — Google OIDC, identidad interna y sesiones seguras (patrón por definir).
+- [ ] SLOT-017: Register Business — Domain & Application, reglas y pruebas.
+- [ ] SLOT-018: Register Business — Persistence & API, transacción y endpoint protegido.
+- [ ] SLOT-019: Register Business — Frontend, formulario y confirmación/listado.
+- [ ] SLOT-020: HU-001 — Integration & Security, pruebas E2E y aislamiento.
+
+Autorización básica desde el primer endpoint protegido; SLOT-020 verifica/amplía controles. HU-001 no se cierra hasta satisfacer DoD. ESLint deprecated es deuda separada. No hay fechas comprometidas.
