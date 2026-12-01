@@ -1,9 +1,9 @@
 # SlotEngine — Project Status
 
-> Última actualización: 2026-11-28 (hora local America/Monterrey)
+> Última actualización: 2026-11-30 (hora local America/Monterrey)
 > Estado: Sprint 0 técnicamente completado
 > Fuente de verdad del código: repositorio GitHub `Pacomsoft/slotengine`
-> Fotografía confirmada tras integrar PR #18; verificar GitHub al retomar.
+> Fotografía confirmada tras integrar PR #20; verificar GitHub al retomar.
 
 ## 1. Resumen ejecutivo
 
@@ -23,7 +23,7 @@ Se completaron el frontend, la API inicial, PostgreSQL local, las convenciones d
 Repositorio: https://github.com/Pacomsoft/slotengine
 
 Último commit confirmado de `main` al cierre:
-`a5c017b` — fix(web): remediate vulnerable frontend dependencies (#18)
+`90cd0b9` — feat(architecture): establish hexagonal architecture foundation (#20)
 
 Estado local reportado por el usuario:
 - Rama: `main`.
@@ -73,9 +73,9 @@ SLOT-008 completado técnicamente; ambos pipelines operativos. Sprint 0: 12 de 1
 
 ## 5. Próximo incremento
 
-**Siguiente: SLOT-014 — Architecture Foundation.**
+**Siguiente: SLOT-015 — Persistence Foundation.**
 
-Objetivo: introducir límites y dependencias de código mínimos de la arquitectura hexagonal; verificar build y pruebas existentes, sin crear estructuras especulativas. Continuar con SLOT-015 a SLOT-020 según ROADMAP.
+Objetivo: integrar EF Core y PostgreSQL con migraciones verificables, preservando los límites del núcleo; continuar según ROADMAP.
 
 Pendientes técnicos conocidos:
 - La incidencia histórica de workloads no bloqueó build/test con SDK 10.0.404; reparación integral de workloads no verificada.
@@ -101,7 +101,7 @@ Al comenzar una nueva sesión:
 3. Verificar los últimos commits y PRs integrados en GitHub.
 4. Contrastar documentación y repositorio; informar discrepancias.
 5. Confirmar el estado local de Git antes de crear una rama de trabajo.
-6. Retomar SLOT-014 sin repetir tareas ya completadas.
+6. Retomar SLOT-015 sin repetir tareas ya completadas.
 
 Prioridad ante contradicciones:
 - Código integrado: GitHub y Git.
@@ -126,3 +126,6 @@ Próximo en ese cierre histórico: revisión de dependencias y diseño; completa
 - SLOT-013 integrado: PR #18, `a5c017b`; Frontend CI exitoso (run 46197044865). npm audit fix y npm audit fix --omit=dev reportaron 0; npm ci restauró dependencias de desarrollo y reportó 0; lint/build y smoke visual local exitosos. Solo package-lock.json cambió. No se verificó explotabilidad previa ni regresión integral.
 - Sprint 0 permanece 12/12. HU-001 refinada, no implementada. Aprobados Slug + ID, onboarding progresivo, hexagonal progresiva, shared database/schema y Google OIDC inicial. ADR-001 y ADR-006 documentan decisiones; ADR-002 pendiente de patrón de sesión. No existe todavía EF Core, autenticación real ni aislamiento tenant.
 - Pendientes: ESLint 9.39.5 deprecated, HTTPS, protección de ramas, workloads, hosting, confirmación de rotación de posible credencial; contrato HU-001 (país, límites, ID, idempotencia), permisos y pruebas. No exponer públicamente sin controles.
+
+## Cierre 2026-11-30
+SLOT-014 integrado mediante PR #20 (`90cd0b9`), commit original `0e4dead`. Cinco archivos, +43 líneas; cuatro proyectos backend y un proyecto de integración, net10.0. Referencias directas: API → Application, Infrastructure; Infrastructure → Application; Application → Domain; Domain → ninguna; IntegrationTests → API. Backend CI [46546831791](https://github.com/Pacomsoft/slotengine/actions/runs/46546831791): SDK 10.0.404, cinco proyectos Release, 0 warnings/errores, 2/2 pruebas (/health y /api/v1). Local restore/build/test exitosos; auditoría NuGet sin hallazgos conocidos según fuentes consultadas, inventario efectivo del núcleo sin filtro pendiente. No se implementaron entidades, puertos, DI funcional, EF Core ni autenticación. Main local sincronizada y limpia; diff vacío antes de borrar rama local tras squash, PR integrado confirmado por agente. Próximo: SLOT-015.
