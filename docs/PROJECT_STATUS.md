@@ -1,9 +1,9 @@
 # SlotEngine — Project Status
 
-> Última actualización: 2026-11-30 (hora local America/Monterrey)
+> Última actualización: 2026-12-01 (hora local America/Monterrey)
 > Estado: Sprint 0 técnicamente completado
 > Fuente de verdad del código: repositorio GitHub `Pacomsoft/slotengine`
-> Fotografía confirmada tras integrar PR #20; verificar GitHub al retomar.
+> Fotografía confirmada tras integrar PR #22; verificar GitHub al retomar.
 
 ## 1. Resumen ejecutivo
 
@@ -12,23 +12,23 @@ SlotEngine es una plataforma SaaS multi-tenant y white-label para negocios de se
 Stack acordado:
 - Frontend: Next.js 16, React, TypeScript, Tailwind CSS y shadcn/ui.
 - Backend: ASP.NET Core Web API .NET 10 y OpenAPI.
-- Persistencia objetivo: PostgreSQL y Entity Framework Core (EF Core todavía no integrado).
+- Persistencia: PostgreSQL 17 y EF Core 10.0.15 (fundación integrada).
 - Infraestructura local: Docker Compose con PostgreSQL 17.
 - CI/CD: GitHub Actions (CI del frontend y backend operativos).
 
-Se completaron el frontend, la API inicial, PostgreSQL local, las convenciones de configuración por ambiente y una primera integración entre frontend y backend mediante `GET /health`. La API todavía no se conecta a PostgreSQL; no existen autenticación ni aislamiento multi-tenant implementados.
+Se completaron el frontend, la API inicial, PostgreSQL local, las convenciones de configuración por ambiente y una primera integración entre frontend y backend mediante `GET /health`. La conectividad EF Core/PostgreSQL y las migraciones baseline están verificadas; no existen autenticación ni aislamiento multi-tenant implementados.
 
 ## 2. Estado confirmado de Git
 
 Repositorio: https://github.com/Pacomsoft/slotengine
 
 Último commit confirmado de `main` al cierre:
-`90cd0b9` — feat(architecture): establish hexagonal architecture foundation (#20)
+`af1e98f` — Persistence Foundation (#22)
 
 Estado local reportado por el usuario:
 - Rama: `main`.
 - Sincronizada con `origin/main` mediante `git pull --ff-only`.
-- Working tree limpio antes del pull de PR #18; después se verificaron ramas y remoto, no se repitió status.
+- Working tree limpio tras integrar PR #22 y eliminar la rama de trabajo.
 
 Este estado local corresponde al cierre reportado; volver a verificar antes de la próxima tarea.
 
@@ -73,14 +73,14 @@ SLOT-008 completado técnicamente; ambos pipelines operativos. Sprint 0: 12 de 1
 
 ## 5. Próximo incremento
 
-**Siguiente: SLOT-015 — Persistence Foundation.**
+**Siguiente: SLOT-016 — Identity Foundation.**
 
-Objetivo: integrar EF Core y PostgreSQL con migraciones verificables, preservando los límites del núcleo; continuar según ROADMAP.
+Objetivo: definir el patrón de sesión y establecer identidad interna con Google OIDC; continuar según ROADMAP.
 
 Pendientes técnicos conocidos:
 - La incidencia histórica de workloads no bloqueó build/test con SDK 10.0.404; reparación integral de workloads no verificada.
 - Revisar la advertencia de redirección HTTPS al usar la API solo sobre HTTP local.
-- Planificar integración real de PostgreSQL mediante EF Core en un incremento posterior.
+- Verificar persistencia de entidades, restricciones y atomicidad en incrementos funcionales.
 - La URL de API usada por la web depende de `SLOTENGINE_API_URL`; al probar localmente deben coincidir sus puertos con los de la API.
 
 ## 6. Decisiones y convenciones vigentes
@@ -101,7 +101,7 @@ Al comenzar una nueva sesión:
 3. Verificar los últimos commits y PRs integrados en GitHub.
 4. Contrastar documentación y repositorio; informar discrepancias.
 5. Confirmar el estado local de Git antes de crear una rama de trabajo.
-6. Retomar SLOT-015 sin repetir tareas ya completadas.
+6. Retomar SLOT-016 sin repetir tareas ya completadas.
 
 Prioridad ante contradicciones:
 - Código integrado: GitHub y Git.
@@ -129,3 +129,6 @@ Próximo en ese cierre histórico: revisión de dependencias y diseño; completa
 
 ## Cierre 2026-11-30
 SLOT-014 integrado mediante PR #20 (`90cd0b9`), commit original `0e4dead`. Cinco archivos, +43 líneas; cuatro proyectos backend y un proyecto de integración, net10.0. Referencias directas: API → Application, Infrastructure; Infrastructure → Application; Application → Domain; Domain → ninguna; IntegrationTests → API. Backend CI [46546831791](https://github.com/Pacomsoft/slotengine/actions/runs/46546831791): SDK 10.0.404, cinco proyectos Release, 0 warnings/errores, 2/2 pruebas (/health y /api/v1). Local restore/build/test exitosos; auditoría NuGet sin hallazgos conocidos según fuentes consultadas, inventario efectivo del núcleo sin filtro pendiente. No se implementaron entidades, puertos, DI funcional, EF Core ni autenticación. Main local sincronizada y limpia; diff vacío antes de borrar rama local tras squash, PR integrado confirmado por agente. Próximo: SLOT-015.
+
+## Cierre 2026-12-01
+SLOT-015 integrado mediante [PR #22](https://github.com/Pacomsoft/slotengine/pull/22), `af1e98f` (commits originales `aa275e5`, `9cb32b6`; 13 archivos, +222/-3). EF Core/Relational/Design y CLI 10.0.15, proveedor Npgsql EF 10.0.3, PostgreSQL 17. DbContext vacío en Infrastructure, DI Scoped, validación de cadena ausente/vacía y User Secrets en API. Domain y Application sin paquetes directos ni transitivos; Application solo referencia Domain. Restore/build Release, 6/6 tests locales y [Backend CI 46745316259](https://github.com/Pacomsoft/slotengine/actions/runs/46745316259) exitosos (SDK 10.0.404, 0 warnings/errores). Fábrica Testing con configuración sintética; pruebas HTTP sin PostgreSQL local accesible. Auditoría NuGet sin vulnerabilidades conocidas según fuentes consultadas. InitialBaseline `20261201200825_InitialBaseline`: SQL revisado, aplicación, repetición sin cambios, rollback a 0 y reaplicación confirmados en PostgreSQL; historial 1→1→0→1, tabla auxiliar infrastructure_check conservada. Modelo sin cambios pendientes. Main local sincronizada y limpia, diff vacío antes de eliminar rama tras squash. No se verificó persistencia de entidades, restricciones ni atomicidad de negocio; validar en SLOT-017/018. SEC-02: rotación de credencial de desarrollo pendiente, riesgo local temporalmente aceptado; no se detectaron credenciales reales en el diff y .env está ignorado/no rastreado actualmente. Próximo: SLOT-016, definir patrón de sesión Google OIDC antes de implementar.
