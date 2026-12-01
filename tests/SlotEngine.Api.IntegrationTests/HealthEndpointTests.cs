@@ -10,7 +10,7 @@ public class HealthEndpointTests
     public async Task GetHealth_ReturnsOkAndHealthy()
     {
         //Arrange
-        using var factory = new WebApplicationFactory<Program>();
+        using var factory = new SlotEngineWebApplicationFactory();
         using var client = factory.CreateClient(
             new WebApplicationFactoryClientOptions
             {
