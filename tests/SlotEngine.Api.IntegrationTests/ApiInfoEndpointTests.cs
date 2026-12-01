@@ -10,7 +10,7 @@ public class ApiInfoEndpointTests
     public async Task GetApiInfo_ReturnsExpectedResponse()
     {
         // Arrange
-        using var factory = new WebApplicationFactory<Program>();
+        using var factory = new SlotEngineWebApplicationFactory();
         using var client = factory.CreateClient(new WebApplicationFactoryClientOptions()
         {
             BaseAddress = new Uri("https://localhost"),
