@@ -12,14 +12,17 @@ The project is currently in its technical foundation stage.
 
 - Frontend: Next.js, React and TypeScript.
 - Backend: ASP.NET Core and C#.
-- Database: PostgreSQL 17.
+- Database: PostgreSQL 17, EF Core 10.0.15 and Npgsql EF provider 10.0.3.
 - Containers: Docker and Docker Compose.
 - CI/CD: GitHub Actions.
 
 ## Repository Structure
 
 - `apps/web/` — Next.js web application.
-- `src/SlotEngine.Api/` — ASP.NET Core Web API.
+- `src/SlotEngine.Api/` — ASP.NET Core Web API and composition root.
+- `src/SlotEngine.Domain/` and `src/SlotEngine.Application/` — independent business core.
+- `src/SlotEngine.Infrastructure/` — EF Core context and migrations.
+- `dotnet-tools.json` — local EF CLI manifest.
 - `tests/` — Integration tests.
 - `compose.yaml` — Local PostgreSQL service configuration.
 - `docs/` — Architecture and development documentation.
@@ -89,7 +92,7 @@ The frontend configuration in `apps/web/.env.local` should contain:
 SLOTENGINE_API_URL=http://localhost:5140
 ```
 
-The backend development configuration can initially use the values provided by its example file.
+The backend requires `ConnectionStrings:SlotEngine`. Configure it with User Secrets before starting the API; see [Backend configuration](docs/ENVIRONMENT.md#3-backend--aspnet-core) for the command and safety guidance.
 
 Never commit local configuration files containing credentials.
 
@@ -117,10 +120,12 @@ Open a separate terminal at the repository root:
 
 ```powershell
 dotnet restore SlotEngine.slnx
+dotnet tool restore
+dotnet ef database update --project src/SlotEngine.Infrastructure --startup-project src/SlotEngine.Api -- --environment Development
 dotnet run --project src/SlotEngine.Api --launch-profile http
 ```
 
-The backend should listen on:
+Before applying migrations, confirm the target is your local development database and review SQL as described in [Environment Configuration](docs/ENVIRONMENT.md#8-ef-core-migrations). The backend should listen on:
 
 `http://localhost:5140`
 
@@ -178,7 +183,7 @@ dotnet build SlotEngine.slnx --no-restore --configuration Release
 dotnet test SlotEngine.slnx --no-build --configuration Release
 ```
 
-GitHub Actions validates applicable changes through the frontend and backend CI workflows.
+The six current backend tests use synthetic Testing configuration and do not require a running PostgreSQL instance. GitHub Actions validates applicable changes through the frontend and backend CI workflows.
 
 ## Stopping the Environment
 
@@ -203,6 +208,7 @@ Do not remove database volumes unless data deletion is explicitly intended.
 - **Docker is unavailable:** Verify that Docker Engine or Docker Desktop is running.
 - **PostgreSQL fails to start:** Check the required environment variables and run `docker compose config --quiet`.
 - **PostgreSQL remains unhealthy:** Inspect the container using `docker compose ps` and `docker compose logs postgres`.
+- **Missing connection string:** Configure `ConnectionStrings:SlotEngine` in local User Secrets and run in Development.
 - **Backend API unavailable:** Verify the API startup logs and test the `/health` endpoint directly.
 - **Frontend cannot reach the backend:** Verify that `SLOTENGINE_API_URL` matches the actual backend listening address.
 - **Ports already in use:** Identify the conflicting process before stopping it or changing the relevant configuration.
@@ -210,7 +216,7 @@ Do not remove database volumes unless data deletion is explicitly intended.
 
 ## Current Limitations
 
-- The backend is not yet connected to PostgreSQL.
+- PostgreSQL connectivity and baseline migration lifecycle are verified; business entities, constraints and transactional persistence are not implemented.
 - Authentication and tenant isolation are not yet implemented.
 - The API health check only validates basic API availability.
 - Staging and production environments are not yet implemented.

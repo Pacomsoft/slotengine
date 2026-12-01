@@ -1,6 +1,6 @@
 # SlotEngine — Architecture Overview
 
-> Estado: arquitectura objetivo v0.1 · Actualización: 2026-11-30 (fundación estructural integrada)
+> Estado: arquitectura objetivo v0.1 · Actualización: 2026-12-01 (fundación de persistencia integrada)
 
 ## 1. Principios
 - Empezar con **monolito modular**, no microservicios.
@@ -143,4 +143,7 @@ CI mínima: formato/lint, compilación, pruebas y análisis de dependencias cuan
 Domain contiene reglas; Application coordina casos de uso y define puertos necesarios; Infrastructure implementa adaptadores de salida; API/Presentation adapta entradas. Las dependencias del núcleo no apuntan a frameworks externos. El host compone adaptadores; no crear proyectos o interfaces sin necesidad. Entregar vertical slices con tareas habilitadoras. Google es el primer proveedor, no el único posible: identidad interna independiente, vinculación segura futura sin asociación automática por email. Microsoft, Apple y credenciales propias quedan fuera del incremento inicial. Identidades simuladas solo en pruebas, nunca bypass de producción.
 
 ## 14. Estructura .NET integrada — SLOT-014
-PR #20: API → Application, Infrastructure; Infrastructure → Application; Application → Domain; Domain sin referencias a proyectos; IntegrationTests → API. Las referencias son directas; las transitivas también importan. Las bibliotecas nuevas están vacías de lógica funcional. El host será la raíz de composición.
+PR #20: API → Application, Infrastructure; Infrastructure → Application; Application → Domain; Domain sin referencias a proyectos; IntegrationTests → API. Las referencias son directas; las transitivas también importan. El núcleo continúa sin lógica de negocio; el host es la raíz de composición desde SLOT-015.
+
+## 15. Persistencia integrada — SLOT-015
+PR #22 (`af1e98f`): EF Core 10.0.15, Npgsql EF 10.0.3, PostgreSQL 17. `SlotEngineDbContext` y migraciones en `Infrastructure/Persistence`; API registra `AddInfrastructure(builder.Configuration)` antes de Build. DbContext Scoped; cadena `ConnectionStrings:SlotEngine` obligatoria, secretos locales fuera de Git. EF Design privado en API, CLI local versionada. Domain/Application sin dependencias NuGet directas/transitivas. Migraciones explícitas con Infrastructure como proyecto destino y API como startup; no se aplican automáticamente al arrancar. InitialBaseline vacía, historial verificado al aplicar/revertir/reaplicar. Fábrica de pruebas configura host Testing con cadena sintética; no conecta a PostgreSQL. `/health` sigue siendo liveness, no readiness de DB. No hay entidades ni repositorios de negocio; restricciones y transacciones reales pendientes. No cambia ADR-001/006 ni decide patrón de sesión ADR-002.

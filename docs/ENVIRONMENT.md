@@ -55,7 +55,14 @@ For local development, set `ASPNETCORE_ENVIRONMENT=Development`.
 
 ASP.NET Core loads environment-specific configuration automatically when the corresponding file exists.
 
-The API does not yet use a PostgreSQL connection string.
+Configure the API connection string separately from Docker Compose. The API project already has a versioned `UserSecretsId`; do not initialize a new ID. From the repository root, replace placeholders with your local values (never share the executed command or its output):
+
+```powershell
+dotnet user-secrets set 'ConnectionStrings:SlotEngine' 'Host=localhost;Port=5432;Database=slotengine_dev;Username=slotengine;Password=<your-local-password>' --project src/SlotEngine.Api
+```
+
+Match the published port, database and role to `.env`. Escape passwords according to Npgsql connection-string syntax and PowerShell quoting; avoid entering secrets in recorded shell history. User Secrets is local, unencrypted storage loaded by default in Development, not a production secret manager. For deployed environments use managed secrets or inject `ConnectionStrings__SlotEngine` securely. Missing, empty or whitespace-only configuration fails at startup; this is not a connectivity check. Changing `POSTGRES_PASSWORD` in `.env` alone does not rotate an existing database role; rotate the role and synchronize both local stores. Never print `.env` or `dotnet user-secrets list` in shared logs.
+
 
 ## 4. Database — PostgreSQL
 
@@ -109,7 +116,7 @@ Never commit `.env` or disclose credentials in logs, screenshots or Pull Request
 
 - The local .NET 10 SDK has a workload manifest compatibility issue. Builds have been validated using `MSBuildEnableWorkloadResolver=false` as a temporary workaround.
 - HTTPS redirection requires appropriate configuration for the target environment.
-- Backend CI and automated configuration tests are pending.
+- Backend CI and six automated HTTP/configuration tests are operational; real entity persistence tests remain pending.
 - Staging and production infrastructure are not yet implemented.
 
 ## 7. Future work
@@ -117,7 +124,21 @@ Never commit `.env` or disclose credentials in logs, screenshots or Pull Request
 - SLOT-007: completed — basic API health check and frontend integration.
 - SLOT-008: completed — backend CI and initial integration tests.
 - SLOT-009: completed — see [README](../README.md).
-- Future functional increments: database persistence and migrations with Entity Framework Core.
+- SLOT-015: completed — EF Core persistence foundation and baseline migrations.
+- SLOT-016: identity foundation; session pattern pending.
 
 ## Local validation notes
 Next.js may choose another port if 3000 is occupied; use the URL printed by the dev server. The HTTP launch profile uses port 5140 and may log an HTTPS redirection warning. Backend health does not check PostgreSQL. For isolated labs, use a distinct Compose project name (`-p`) and host port, preserving named volumes.
+
+## 8. EF Core migrations
+From the repository root, with PostgreSQL healthy and the local Development secret configured:
+
+```powershell
+dotnet tool restore
+dotnet ef dbcontext info --project src/SlotEngine.Infrastructure --startup-project src/SlotEngine.Api -- --environment Development
+dotnet ef migrations script 0 InitialBaseline --project src/SlotEngine.Infrastructure --startup-project src/SlotEngine.Api -- --environment Development
+dotnet ef database update --project src/SlotEngine.Infrastructure --startup-project src/SlotEngine.Api -- --environment Development
+dotnet ef migrations list --project src/SlotEngine.Infrastructure --startup-project src/SlotEngine.Api -- --environment Development
+```
+
+Confirm the target database before applying changes. Review generated SQL first; never run destructive rollback against valuable data without backup and recovery planning. `dbcontext info` does not prove connectivity; successful migration application does. InitialBaseline only creates/registers migration history, not business tables. An initial missing-history query may log an error before the first migration creates it. Investigate persistent errors. Migrations are explicit, not applied during API startup. Tests use a synthetic connection string in Testing and do not require Docker; `/health` remains liveness, not a database readiness probe.
