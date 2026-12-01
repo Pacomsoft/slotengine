@@ -1,6 +1,6 @@
 # SlotEngine — Roadmap y backlog inicial
 
-> Estado: Sprint 0 técnicamente completado · Actualización: 2026-11-28
+> Estado: Sprint 0 técnicamente completado · Actualización: 2026-11-30
 
 ## Objetivo de aprendizaje
 Construir, probar, versionar y desplegar una aplicación SaaS real, adquiriendo autonomía en frontend, backend, SQL, APIs, Git, pruebas, seguridad y CI/CD.
@@ -48,7 +48,7 @@ Las etiquetas de versión pueden cambiar después de definir un esquema formal d
 - SLOT-008 completado: PR #11 (`8fade66`) y PR #12 (`b423b52`); Backend CI con SDK 10.0.404 y dos pruebas de integración exitosas en Release.
 - SLOT-009 integrado en PR #16 (`f33aa63`).
 - Pendientes técnicos: verificar integralmente los workloads (no bloquean el build actual), configurar HTTPS adecuadamente y planificar protección de ramas.
-- Próximo incremento: SLOT-014 — Architecture Foundation.
+- Próximo incremento: SLOT-015 — Persistence Foundation.
 - PR #13 y #14 integrados; consultar `learning/ENGINEERING_LEARNING_ROADMAP.md` y `learning/ASSESSMENT_PROTOCOL.md`.
 - Tras SLOT-009: revisión/retrospectiva de Sprint 0 y diagnóstico de competencias; refinar ADR hexagonal y tenancy, dependencias de identidad y hosting antes de las primeras vertical slices.
 
@@ -115,7 +115,7 @@ Nota histórica: revisión de dependencias y refinamiento inicial completados el
 
 ## Business Foundation — planificación aprobada 2026-11-28
 - [x] SLOT-013: remediar dependencias frontend, PR #18 (`a5c017b`), CI exitoso, 0 hallazgos npm locales tras corrección.
-- [ ] SLOT-014: Architecture Foundation — estructura mínima y dependencias comprobadas, ADRs aceptados.
+- [x] SLOT-014: Architecture Foundation — PR #20 (`90cd0b9`), estructura y referencias verificadas, Backend CI exitoso.
 - [ ] SLOT-015: Persistence Foundation — EF Core, PostgreSQL y migraciones verificadas.
 - [ ] SLOT-016: Identity Foundation — Google OIDC, identidad interna y sesiones seguras (patrón por definir).
 - [ ] SLOT-017: Register Business — Domain & Application, reglas y pruebas.
