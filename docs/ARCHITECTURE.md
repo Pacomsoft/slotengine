@@ -1,6 +1,6 @@
 # SlotEngine — Architecture Overview
 
-> Estado: arquitectura objetivo v0.1 · Actualización: 2026-11-28 (decisiones aceptadas, implementación pendiente)
+> Estado: arquitectura objetivo v0.1 · Actualización: 2026-11-30 (fundación estructural integrada)
 
 ## 1. Principios
 - Empezar con **monolito modular**, no microservicios.
@@ -99,7 +99,8 @@ slotengine/
     web/                  # Next.js
   src/
     SlotEngine.Api/       # ASP.NET Core
-    SlotEngine.Core/      # Dominio y reglas (si se justifica)
+    SlotEngine.Domain/    # Entidades e invariantes
+    SlotEngine.Application/ # Casos de uso y puertos
     SlotEngine.Infrastructure/  # Persistencia e integraciones
   tests/
   docs/
@@ -136,7 +137,10 @@ CI mínima: formato/lint, compilación, pruebas y análisis de dependencias cuan
 - ADR-004: estrategia de reservas concurrentes.
 - ADR-005: licencia de distribución.
 
-- [ADR-006](adr/0006-hexagonal-architecture.md): arquitectura hexagonal progresiva aceptada, no implementada.
+- [ADR-006](adr/0006-hexagonal-architecture.md): arquitectura hexagonal progresiva aceptada; estructura integrada en SLOT-014.
 
 ## 13. Dirección hexagonal y entrega
 Domain contiene reglas; Application coordina casos de uso y define puertos necesarios; Infrastructure implementa adaptadores de salida; API/Presentation adapta entradas. Las dependencias del núcleo no apuntan a frameworks externos. El host compone adaptadores; no crear proyectos o interfaces sin necesidad. Entregar vertical slices con tareas habilitadoras. Google es el primer proveedor, no el único posible: identidad interna independiente, vinculación segura futura sin asociación automática por email. Microsoft, Apple y credenciales propias quedan fuera del incremento inicial. Identidades simuladas solo en pruebas, nunca bypass de producción.
+
+## 14. Estructura .NET integrada — SLOT-014
+PR #20: API → Application, Infrastructure; Infrastructure → Application; Application → Domain; Domain sin referencias a proyectos; IntegrationTests → API. Las referencias son directas; las transitivas también importan. Las bibliotecas nuevas están vacías de lógica funcional. El host será la raíz de composición.
