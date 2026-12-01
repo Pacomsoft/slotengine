@@ -1,6 +1,9 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/SlotEngine.Api/SlotEngine.Api.csproj" />
+    <Project Path="src/SlotEngine.Application/SlotEngine.Application.csproj" />
+    <Project Path="src/SlotEngine.Domain/SlotEngine.Domain.csproj" />
+    <Project Path="src/SlotEngine.Infrastructure/SlotEngine.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/SlotEngine.Api.IntegrationTests/SlotEngine.Api.IntegrationTests.csproj" />
